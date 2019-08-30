@@ -39,57 +39,57 @@ There are several forms of `send_to()` functions, including `send_delayed_to()` 
 // and then send it to the mchain ch1.
 so_5::mchain_t ch1 = ...;
 so_5::extra::enveloped_msg::make<my_message>(...)
- 		.envelope<my_envelope>(...)
- 		.send_to(ch1);
+      .envelope<my_envelope>(...)
+      .send_to(ch1);
  
 // Create message of type my_message, envelop it into my_envelope
 // and then send it to the direct mbox of the agent a1.
 so_5::agent_t & a1 = ...;
 so_5::extra::enveloped_msg::make<my_message>(...)
- 		.envelope<my_envelope>(...)
-  		.send_to(a1);
+      .envelope<my_envelope>(...)
+      .send_to(a1);
  
 // Create message of type my_message, envelop it into my_envelope
 // and then send it to the mbox mb1 as delayed message.
 so_5::mbox_t mb1 = ...;
 so_5::extra::enveloped_msg::make<my_message>(...)
-  		.envelope<my_envelope>(...)
-  		.send_delayed_to(mb1, 10s);
+      .envelope<my_envelope>(...)
+      .send_delayed_to(mb1, 10s);
  
 // Create message of type my_message, envelop it into my_envelope
 // and then send it to the mchain ch1 as delayed message.
 so_5::mchain_t ch1 = ...;
 so_5::extra::enveloped_msg::make<my_message>(...)
-  		.envelope<my_envelope>(...)
-  		.send_delayed_to(ch1, 10s);
+      .envelope<my_envelope>(...)
+      .send_delayed_to(ch1, 10s);
  
 // Create message of type my_message, envelop it into my_envelope
 // and then send it to the direct mbox of the agent a1 as delayed message.
 so_5::agent_t & a1 = ...;
 so_5::extra::enveloped_msg::make<my_message>(...)
-  		.envelope<my_envelope>(...)
-  		.send_delayed_to(a1, 10s);
+      .envelope<my_envelope>(...)
+      .send_delayed_to(a1, 10s);
  
 // Create message of type my_message, envelop it into my_envelope
 // and then send it to the mbox mb1 as periodic message.
 so_5::mbox_t mb1 = ...;
 auto timer_id = so_5::extra::enveloped_msg::make<my_message>(...)
-  		.envelope<my_envelope>(...)
-  		.send_periodic_to(mb1, 10s, 30s);
+      .envelope<my_envelope>(...)
+      .send_periodic_to(mb1, 10s, 30s);
  
 // Create message of type my_message, envelop it into my_envelope
 // and then send it to the mchain ch1 as delayed message.
 so_5::mchain_t ch1 = ...;
 auto timer_id = so_5::extra::enveloped_msg::make<my_message>(...)
-  		.envelope<my_envelope>(...)
-  		.send_periodic_to(ch1, 10s, 30s);
+      .envelope<my_envelope>(...)
+      .send_periodic_to(ch1, 10s, 30s);
  
 // Create message of type my_message, envelop it into my_envelope
 // and then send it to the direct mbox of the agent a1 as delayed message.
 so_5::agent_t & a1 = ...;
 auto timer_id = so_5::extra::enveloped_msg::make<my_message>(...)
-  		.envelope<my_envelope>(...)
-  		.send_periodic_to(a1, 10s, 30s);
+      .envelope<my_envelope>(...)
+      .send_periodic_to(a1, 10s, 30s);
 ```
 
 # Enveloped Envelopes

@@ -5,23 +5,23 @@ Sometimes it is necessary to perform one-time interaction between agents in SObj
 
 ```cpp
 class A : public so_5::agent_t {
-	so_5::mbox_t reply_mbox_;
-	...
-	void on_reply_handler(mhood_t<reply_msg> cmd) {
-		// We do not need this subscription anymore. It should be destroyed.
-		so_drop_subscription<reply_msg>(reply_mbox_);
-		// Now the reply can be handled.
-		...
-	}
-	...
-	void initiate_request(const so_5::mbox_t request_reply_mbox) {
-		// Store mbox. It will be needed later to remove the subscription for reply.
-		reply_mbox_ = request_reply_mbox;
-		// Create a subscription for reply.
-		so_subscribe(reply_mbox_).event(&A::on_reply_handler);
-		// And now the request can be sent.
-		so_5::send<request>(request_reply_mbox, ...);
-	}
+   so_5::mbox_t reply_mbox_;
+   ...
+   void on_reply_handler(mhood_t<reply_msg> cmd) {
+      // We do not need this subscription anymore. It should be destroyed.
+      so_drop_subscription<reply_msg>(reply_mbox_);
+      // Now the reply can be handled.
+      ...
+   }
+   ...
+   void initiate_request(const so_5::mbox_t request_reply_mbox) {
+      // Store mbox. It will be needed later to remove the subscription for reply.
+      reply_mbox_ = request_reply_mbox;
+      // Create a subscription for reply.
+      so_subscribe(reply_mbox_).event(&A::on_reply_handler);
+      // And now the request can be sent.
+      so_5::send<request>(request_reply_mbox, ...);
+   }
 };
 ```
 
@@ -29,37 +29,37 @@ In this very simple example we can see that an user have to do some work to perf
 
 ```cpp
 class A : public so_5::agent_t {
-	so_5::mbox_t reply_mbox_;
-	...
-	void on_reply_handler_for_state1(mhood_t<reply_msg> cmd) {
-		// We do not need subscriptions for the reply anymore. They should be destroyed.
-		so_drop_subscription_for_all_states<reply_msg>(reply_mbox_);
-		// Now the reply can be handled.
-		...
-	}
-	void on_reply_handler_for_state2(mhood_t<reply_msg> cmd) {
-		// We do not need subscriptions for the reply anymore. They should be destroyed.
-		so_drop_subscription_for_all_states<reply_msg>(reply_mbox_);
-		// Now the reply can be handled.
-		...
-	}
-	void on_reply_handler_for_state3(mhood_t<reply_msg> cmd) {
-		// We do not need subscriptions for the reply anymore. They should be destroyed.
-		so_drop_subscription_for_all_states<reply_msg>(reply_mbox_);
-		// Now the reply can be handled.
-		...
-	}
-	...
-	void initiate_request(const so_5::mbox_t request_reply_mbox) {
-		// Store mbox. It will be needed later to remove the subscription for reply.
-		reply_mbox_ = request_reply_mbox;
-		// Create subscriptions for reply.
-		state1_.event(reply_mbox_, &A::on_reply_handler_for_state1);
-		state2_.event(reply_mbox_, &A::on_reply_handler_for_state2);
-		state3_.event(reply_mbox_, &A::on_reply_handler_for_state3);
-		// And now the request can be sent.
-		so_5::send<request>(request_reply_mbox, ...);
-	}
+   so_5::mbox_t reply_mbox_;
+   ...
+   void on_reply_handler_for_state1(mhood_t<reply_msg> cmd) {
+      // We do not need subscriptions for the reply anymore. They should be destroyed.
+      so_drop_subscription_for_all_states<reply_msg>(reply_mbox_);
+      // Now the reply can be handled.
+      ...
+   }
+   void on_reply_handler_for_state2(mhood_t<reply_msg> cmd) {
+      // We do not need subscriptions for the reply anymore. They should be destroyed.
+      so_drop_subscription_for_all_states<reply_msg>(reply_mbox_);
+      // Now the reply can be handled.
+      ...
+   }
+   void on_reply_handler_for_state3(mhood_t<reply_msg> cmd) {
+      // We do not need subscriptions for the reply anymore. They should be destroyed.
+      so_drop_subscription_for_all_states<reply_msg>(reply_mbox_);
+      // Now the reply can be handled.
+      ...
+   }
+   ...
+   void initiate_request(const so_5::mbox_t request_reply_mbox) {
+      // Store mbox. It will be needed later to remove the subscription for reply.
+      reply_mbox_ = request_reply_mbox;
+      // Create subscriptions for reply.
+      state1_.event(reply_mbox_, &A::on_reply_handler_for_state1);
+      state2_.event(reply_mbox_, &A::on_reply_handler_for_state2);
+      state3_.event(reply_mbox_, &A::on_reply_handler_for_state3);
+      // And now the request can be sent.
+      so_5::send<request>(request_reply_mbox, ...);
+   }
 };
 ```
 
@@ -67,39 +67,39 @@ The situation can be yet more worse if we expect several message types as a repl
 
 ```cpp
 class A : public so_5::agent_t {
-	so_5::mbox_t reply_mbox_;
-	...
-	void on_successful_reply_handler_for_state1(mhood_t<successful_reply_msg> cmd) {
-		// We do not need subscriptions for the reply anymore. They should be destroyed.
-		so_drop_subscription_for_all_states<successful_reply_msg>(reply_mbox_);
-		so_drop_subscription_for_all_states<failed_reply_msg>(reply_mbox_);
-		// Now the reply can be handled.
-		...
-	}
-	void on_failed_reply_handler_for_state1(mhood_t<failed_reply_msg> cmd) {
-		// We do not need subscriptions for the reply anymore. They should be destroyed.
-		so_drop_subscription_for_all_states<successful_reply_msg>(reply_mbox_);
-		so_drop_subscription_for_all_states<failed_reply_msg>(reply_mbox_);
-		// Now the reply can be handled.
-		...
-	}
-	... // The same picture for handling successful_* and failed_* reply messages in state2 and state3.
-	...
-	void initiate_request(const so_5::mbox_t request_reply_mbox) {
-		// Store mbox. It will be needed later to remove the subscription for reply.
-		reply_mbox_ = request_reply_mbox;
+   so_5::mbox_t reply_mbox_;
+   ...
+   void on_successful_reply_handler_for_state1(mhood_t<successful_reply_msg> cmd) {
+      // We do not need subscriptions for the reply anymore. They should be destroyed.
+      so_drop_subscription_for_all_states<successful_reply_msg>(reply_mbox_);
+      so_drop_subscription_for_all_states<failed_reply_msg>(reply_mbox_);
+      // Now the reply can be handled.
+      ...
+   }
+   void on_failed_reply_handler_for_state1(mhood_t<failed_reply_msg> cmd) {
+      // We do not need subscriptions for the reply anymore. They should be destroyed.
+      so_drop_subscription_for_all_states<successful_reply_msg>(reply_mbox_);
+      so_drop_subscription_for_all_states<failed_reply_msg>(reply_mbox_);
+      // Now the reply can be handled.
+      ...
+   }
+   ... // The same picture for handling successful_* and failed_* reply messages in state2 and state3.
+   ...
+   void initiate_request(const so_5::mbox_t request_reply_mbox) {
+      // Store mbox. It will be needed later to remove the subscription for reply.
+      reply_mbox_ = request_reply_mbox;
 
-		// Create subscriptions for reply.
-		state1_.event(reply_mbox_, &A::on_successful_reply_handler_for_state1);
-		state1_.event(reply_mbox_, &A::on_failed_reply_handler_for_state1);
-		state2_.event(reply_mbox_, &A::on_successful_reply_handler_for_state2);
-		state2_.event(reply_mbox_, &A::on_failed_reply_handler_for_state2);
-		state3_.event(reply_mbox_, &A::on_successful_reply_handler_for_state3);
-		state3_.event(reply_mbox_, &A::on_failed_reply_handler_for_state3);
+      // Create subscriptions for reply.
+      state1_.event(reply_mbox_, &A::on_successful_reply_handler_for_state1);
+      state1_.event(reply_mbox_, &A::on_failed_reply_handler_for_state1);
+      state2_.event(reply_mbox_, &A::on_successful_reply_handler_for_state2);
+      state2_.event(reply_mbox_, &A::on_failed_reply_handler_for_state2);
+      state3_.event(reply_mbox_, &A::on_successful_reply_handler_for_state3);
+      state3_.event(reply_mbox_, &A::on_failed_reply_handler_for_state3);
 
-		// And now the request can be sent.
-		so_5::send<request>(request_reply_mbox, ...);
-	}
+      // And now the request can be sent.
+      so_5::send<request>(request_reply_mbox, ...);
+   }
 };
 ```
 
@@ -107,45 +107,45 @@ The situation will get yet worse if we want to have several parallel one-time op
 
 ```cpp
 class A : public so_5::agent_t {
-	...
-	void on_successful_reply_handler_for_state1(
+   ...
+   void on_successful_reply_handler_for_state1(
         const so_5::mbox_t & reply_mbox,
         mhood_t<successful_reply_msg> cmd) {
-		// We do not need subscriptions for the reply anymore. They should be destroyed.
-		so_drop_subscription_for_all_states<successful_reply_msg>(reply_mbox);
-		so_drop_subscription_for_all_states<failed_reply_msg>(reply_mbox);
-		// Now the reply can be handled.
-		...
-	}
-	void on_failed_reply_handler_for_state1(
+      // We do not need subscriptions for the reply anymore. They should be destroyed.
+      so_drop_subscription_for_all_states<successful_reply_msg>(reply_mbox);
+      so_drop_subscription_for_all_states<failed_reply_msg>(reply_mbox);
+      // Now the reply can be handled.
+      ...
+   }
+   void on_failed_reply_handler_for_state1(
         const so_5::mbox_t & reply_mbox,
         mhood_t<failed_reply_msg> cmd) {
-		// We do not need subscriptions for the reply anymore. They should be destroyed.
-		so_drop_subscription_for_all_states<successful_reply_msg>(reply_mbox);
-		so_drop_subscription_for_all_states<failed_reply_msg>(reply_mbox);
-		// Now the reply can be handled.
-		...
-	}
-	... // The same picture for handling successful_* and failed_* reply messages in state2 and state3.
-	...
-	void initiate_request(const so_5::mbox_t request_reply_mbox) {
-		// Create subscriptions for reply.
-		state1_.event(request_reply_mbox,
+      // We do not need subscriptions for the reply anymore. They should be destroyed.
+      so_drop_subscription_for_all_states<successful_reply_msg>(reply_mbox);
+      so_drop_subscription_for_all_states<failed_reply_msg>(reply_mbox);
+      // Now the reply can be handled.
+      ...
+   }
+   ... // The same picture for handling successful_* and failed_* reply messages in state2 and state3.
+   ...
+   void initiate_request(const so_5::mbox_t request_reply_mbox) {
+      // Create subscriptions for reply.
+      state1_.event(request_reply_mbox,
             [this, request_reply_mbox](mhood_t<successful_reply_msg> cmd) {
                 on_successful_reply_handler_for_state1(request_reply_msg, cmd);
             });
-		state1_.event(request_reply_mbox,
+      state1_.event(request_reply_mbox,
             [this, request_reply_mbox](mhood_t<failed_reply_msg> cmd) {
                 on_failed_reply_handler_for_state1(request_reply_msg, cmd);
             });
-		state2_.event(request_reply_mbox,
+      state2_.event(request_reply_mbox,
             [this, request_reply_mbox](mhood_t<successful_reply_msg> cmd) {
                 on_successful_reply_handler_for_state2(request_reply_msg, cmd);
             });
-		... // The same for other states and handlers...
-		// And now the request can be sent.
-		so_5::send<request>(request_reply_mbox, ...);
-	}
+      ... // The same for other states and handlers...
+      // And now the request can be sent.
+      so_5::send<request>(request_reply_mbox, ...);
+   }
 };
 ```
 
@@ -168,33 +168,33 @@ Just for illustration. One of the examples above can be rewritten that way by us
 #include <so_5_extra/async_op/time_unlimited.hpp>
 ...
 class A : public so_5::agent_t {
-	...
-	void on_successful_reply_handler_for_state1(mhood_t<successful_reply_msg> cmd) {
-		// There is no need to remove subscriptions.
-		// The reply can be handled just now.
-		...
-	}
-	void on_failed_reply_handler_for_state1(mhood_t<failed_reply_msg> cmd) {
-		// The reply can be handled just now.
-		...
-	}
-	... // The same picture for handling successful_* and failed_* reply messages in state2 and state3.
-	...
-	void initiate_request(const so_5::mbox_t request_reply_mbox) {
-		// Create an instance of async operation.
-		so_5::extra::async_op::time_unlimited::make(*this)
-			// Define event handlers for replies...
-			.completed_on(request_reply_mbox, state1_, &A::on_successful_reply_handler_for_state1)
-			.completed_on(request_reply_mbox, state1_, &A::on_failed_reply_handler_for_state1)
-			.completed_on(request_reply_mbox, state2_, &A::on_successful_reply_handler_for_state2);
-			.completed_on(request_reply_mbox, state2_, &A::on_failed_reply_handler_for_state2)
+   ...
+   void on_successful_reply_handler_for_state1(mhood_t<successful_reply_msg> cmd) {
+      // There is no need to remove subscriptions.
+      // The reply can be handled just now.
+      ...
+   }
+   void on_failed_reply_handler_for_state1(mhood_t<failed_reply_msg> cmd) {
+      // The reply can be handled just now.
+      ...
+   }
+   ... // The same picture for handling successful_* and failed_* reply messages in state2 and state3.
+   ...
+   void initiate_request(const so_5::mbox_t request_reply_mbox) {
+      // Create an instance of async operation.
+      so_5::extra::async_op::time_unlimited::make(*this)
+         // Define event handlers for replies...
+         .completed_on(request_reply_mbox, state1_, &A::on_successful_reply_handler_for_state1)
+         .completed_on(request_reply_mbox, state1_, &A::on_failed_reply_handler_for_state1)
+         .completed_on(request_reply_mbox, state2_, &A::on_successful_reply_handler_for_state2);
+         .completed_on(request_reply_mbox, state2_, &A::on_failed_reply_handler_for_state2)
             ... // The same for other states and handlers...
-			// And now the operation can be activated.
-			.activate([&] {
+         // And now the operation can be activated.
+         .activate([&] {
                 // The request can be sent now.
-				so_5::send<request>(request_reply_mbox, ...);
-			});
-	}
+            so_5::send<request>(request_reply_mbox, ...);
+         });
+   }
 };
 ```
 
@@ -218,19 +218,19 @@ For example:
 
 ```cpp
 class demo : public so_5::agent_t {
-	...
-	void on_some_msg(mhood_t<some_msg> cmd) {...}
-	void on_another_msg(mhood_t<another_msg> cmd) {...}
-	...
-	void initiate_async_op() {
-		so_5::extra::async_op::time_unlimited::make(*this)
-			.completed_on(some_mbox, some_state, &demo::on_some_msg)
-			.completed_on(another_mbox, another_state, &demo::on_another_msg)
-			.activate([&] {
-				... // Do other async_op-related actions.
-			});
-		...
-	}
+   ...
+   void on_some_msg(mhood_t<some_msg> cmd) {...}
+   void on_another_msg(mhood_t<another_msg> cmd) {...}
+   ...
+   void initiate_async_op() {
+      so_5::extra::async_op::time_unlimited::make(*this)
+         .completed_on(some_mbox, some_state, &demo::on_some_msg)
+         .completed_on(another_mbox, another_state, &demo::on_another_msg)
+         .activate([&] {
+            ... // Do other async_op-related actions.
+         });
+      ...
+   }
 };
 ```
 
@@ -239,29 +239,29 @@ In more complex cases there can be additional steps. Thus `activate` method retu
 ```cpp
 namespace asyncop = so_5::extra::async_op::time_unlimited;
 class demo : public so_5::agent_t {
-	// The cancellation point for the async operation.
-	asyncop::cancellation_point_t<> cp_;
-	...
-	void on_some_msg(mhood_t<some_msg> cmd) {...}
-	void on_another_msg(mhood_t<another_msg> cmd) {...}
-	...
-	void initiate_async_op() {
-		// Define and activate the async_op and store the cancellation_pointer
-		// returned by activate() method.
-		cp_ = asyncop::time_unlimited::make(*this)
-			.completed_on(some_mbox, some_state, &demo::on_some_msg)
-			.completed_on(another_mbox, another_state, &demo::on_another_msg)
-			.activate([&] {
-				... // Do other async_op-related actions.
-			});
-		...
-	}
-	...
-	void on_reset(mhood_t<reset_signal>) {
-		// Async operation should be cancelled now (if it is not completed yet).
-		cp_.cancel();
-		... // Some other actions.
-	}
+   // The cancellation point for the async operation.
+   asyncop::cancellation_point_t<> cp_;
+   ...
+   void on_some_msg(mhood_t<some_msg> cmd) {...}
+   void on_another_msg(mhood_t<another_msg> cmd) {...}
+   ...
+   void initiate_async_op() {
+      // Define and activate the async_op and store the cancellation_pointer
+      // returned by activate() method.
+      cp_ = asyncop::time_unlimited::make(*this)
+         .completed_on(some_mbox, some_state, &demo::on_some_msg)
+         .completed_on(another_mbox, another_state, &demo::on_another_msg)
+         .activate([&] {
+            ... // Do other async_op-related actions.
+         });
+      ...
+   }
+   ...
+   void on_reset(mhood_t<reset_signal>) {
+      // Async operation should be cancelled now (if it is not completed yet).
+      cp_.cancel();
+      ... // Some other actions.
+   }
 };
 ```
 
@@ -286,23 +286,23 @@ For example:
 
 ```cpp
 class demo : public so_5::agent_t {
-	struct timeout final : public so_5::signal_t {};
-	...
-	void on_some_msg(mhood_t<some_msg> cmd) {...}
-	void on_another_msg(mhood_t<another_msg> cmd) {...}
-	...
-	void on_timeout(mhood_t<timeout>) {...}
-	...
-	void initiate_async_op() {
-		so_5::extra::async_op::time_limited::make<timeout>(*this)
-			.completed_on(some_mbox, some_state, &demo::on_some_msg)
-			.completed_on(another_mbox, another_state, &demo::on_another_msg)
-			.timeout_handler(some_state, &demo::on_timeout)
-			.activate(std::chrono::milliseconds(350));
+   struct timeout final : public so_5::signal_t {};
+   ...
+   void on_some_msg(mhood_t<some_msg> cmd) {...}
+   void on_another_msg(mhood_t<another_msg> cmd) {...}
+   ...
+   void on_timeout(mhood_t<timeout>) {...}
+   ...
+   void initiate_async_op() {
+      so_5::extra::async_op::time_limited::make<timeout>(*this)
+         .completed_on(some_mbox, some_state, &demo::on_some_msg)
+         .completed_on(another_mbox, another_state, &demo::on_another_msg)
+         .timeout_handler(some_state, &demo::on_timeout)
+         .activate(std::chrono::milliseconds(350));
 
-			... // Do other async_op-related actions.
-		...
-	}
+         ... // Do other async_op-related actions.
+      ...
+   }
 };
 ```
 
@@ -311,29 +311,29 @@ In more complex cases there can be additional steps. Thus `activate` method retu
 ```cpp
 namespace asyncop = so_5::extra::async_op::time_limited;
 class demo : public so_5::agent_t {
-	// The cancellation point for the async operation.
-	asyncop::cancellation_point_t<> cp_;
-	...
-	void on_some_msg(mhood_t<some_msg> cmd) {...}
-	void on_another_msg(mhood_t<another_msg> cmd) {...}
-	...
-	void initiate_async_op() {
-		// Define and activate the async_op and store the cancellation_pointer
-		// returned by activate() method.
-		cp_ = asyncop::time_limited::make<timeout>(*this)
-			.completed_on(some_mbox, some_state, &demo::on_some_msg)
-			.completed_on(another_mbox, another_state, &demo::on_another_msg)
-			.activate(std::chrono::milliseconds(350));
+   // The cancellation point for the async operation.
+   asyncop::cancellation_point_t<> cp_;
+   ...
+   void on_some_msg(mhood_t<some_msg> cmd) {...}
+   void on_another_msg(mhood_t<another_msg> cmd) {...}
+   ...
+   void initiate_async_op() {
+      // Define and activate the async_op and store the cancellation_pointer
+      // returned by activate() method.
+      cp_ = asyncop::time_limited::make<timeout>(*this)
+         .completed_on(some_mbox, some_state, &demo::on_some_msg)
+         .completed_on(another_mbox, another_state, &demo::on_another_msg)
+         .activate(std::chrono::milliseconds(350));
 
-		... // Do other async_op-related actions.
-		...
-	}
-	...
-	void on_reset(mhood_t<reset_signal>) {
-		// Async operation should be cancelled now (if it is not completed yet).
-		cp_.cancel();
-		... // Some other actions.
-	}
+      ... // Do other async_op-related actions.
+      ...
+   }
+   ...
+   void on_reset(mhood_t<reset_signal>) {
+      // Async operation should be cancelled now (if it is not completed yet).
+      cp_.cancel();
+      ... // Some other actions.
+   }
 };
 ```
 
@@ -341,27 +341,27 @@ If an agent has several states it can be desired to handle timeout in every stat
 
 ```cpp
 so_5::extra::async_op::time_limited::make<timeout_msg>(*this)
-	.timeout_handler(state1, some_timeout_handler)
-	.timeout_handler(state2, some_timeout_handler)
-	.timeout_handler(state3, some_timeout_handler)
-	... // and so on...
+   .timeout_handler(state1, some_timeout_handler)
+   .timeout_handler(state2, some_timeout_handler)
+   .timeout_handler(state3, some_timeout_handler)
+   ... // and so on...
 ```
 
 Or `default_timeout_handler` can be used:
 
 ```cpp
 so_5::extra::async_op::time_limited::make<timeout_msg>(*this)
-	.default_timeout_handler(some_timeout_handler)
-	... // other tuning stuff...
+   .default_timeout_handler(some_timeout_handler)
+   ... // other tuning stuff...
 ```
 
 The calls to `timeout_handler` and `default_timeout_handler` can be combined. For example in the following case `first_handler` will be called if the agent receives `timeout_msg` in the state `st_first`, `second_handler` will be called if the agent receives `timeout_msg` in the state `st_second`, and `third_handler` will be called if the agent is in any of other states:
 
 ```cpp
 so_5::extra::async_op::time_limited::make<timeout_msg>(*this)
-	.timeout_handler(st_first, first_handler)
-	.timeout_handler(st_second, second_handler)
-	.default_timeout_handler(third_handler)
+   .timeout_handler(st_first, first_handler)
+   .timeout_handler(st_second, second_handler)
+   .default_timeout_handler(third_handler)
     .activate(std::chrono::milliseconds(350));
 ```
 
@@ -394,8 +394,8 @@ class request_manager : public so_5::agent_t {
                 std::chrono::seconds(5),
                 // Arguments for constructing instance of request_timed_out.
                 user, id);
-		...
-	}
+      ...
+   }
 };
 ```
 
@@ -423,22 +423,22 @@ Note. When any of handlers is called the status is already changed. It means tha
 ```cpp
 namespace asyncop = so_5::extra::async_op
 class completion_demo : public so_5::agent_t {
-	asyncop::cancellation_point_t<> cp_;
+   asyncop::cancellation_point_t<> cp_;
 
-	struct boom final : public so_5::signal_t {};
+   struct boom final : public so_5::signal_t {};
 
 public:
-	completion_demo(context_t ctx) : so_5::agent_t{std::move(ctx)} {}
+   completion_demo(context_t ctx) : so_5::agent_t{std::move(ctx)} {}
 
-	virtual void so_evt_start() override {
-		cp_ = asyncop::make(*this)
-			.completed_on(so_direct_mbox(), so_default_state(),
-				[this](mhood_t<boom>) {
-					assert(asyncop::status_t::completed == cp_.status());
-					so_deregister_agent_coop_normally();
-				})
-			.activate([this] { so_5::send<boom>(*this); });
-	}
+   virtual void so_evt_start() override {
+      cp_ = asyncop::make(*this)
+         .completed_on(so_direct_mbox(), so_default_state(),
+            [this](mhood_t<boom>) {
+               assert(asyncop::status_t::completed == cp_.status());
+               so_deregister_agent_coop_normally();
+            })
+         .activate([this] { so_5::send<boom>(*this); });
+   }
 };
 ```
 
@@ -452,9 +452,9 @@ at the moment of activation the lambda-function like this will be subscribed ins
 ```cpp
 so_subscribe(mbox).in(state).event(
     [this, async_op__ = get_internal_async_op_data()](auto cmd) {
-		async_op__->completed(); // All surrogate completion handlers will be unsubscribed.
-		this->completion_handler(cmd);
-	});
+      async_op__->completed(); // All surrogate completion handlers will be unsubscribed.
+      this->completion_handler(cmd);
+   });
 ```
 
 ### How Time Limited Async Operations Work
@@ -502,23 +502,23 @@ at the moment of activation the lambda-function like this will be subscribed ins
 ```cpp
 so_subscribe(mbox).in(state).event(
     [this, async_op__ = get_internal_async_op_data()](auto cmd) {
-		async_op__->completed();
-		this->completion_handler(cmd);
-	});
+      async_op__->completed();
+      this->completion_handler(cmd);
+   });
 ```
 
 The same trick is applied when a timeout handler is added by calling `timeout_handler` or `default_timeout_handler`. So the code:
 ```cpp
 so_5::extra::async_op::time_limited::make<timeout_msg>(*this)
-	.timeout_handler(state, demo::timeout_handler);
+   .timeout_handler(state, demo::timeout_handler);
 ```
 will lead to something like that at the moment of activation:
 ```cpp
 so_subscribe(get_special_async_op_mbox()).in(state).event(
     [this, async_op__ = get_internal_async_op_data()](auto cmd) {
-		async_op__->timeout();
-		this->timeout_handler(cmd);
-	});
+      async_op__->timeout();
+      this->timeout_handler(cmd);
+   });
 ```
 
 ## Exception Safety
@@ -535,10 +535,10 @@ There are two versions of `definition_point_t::activate` for time unlimited asyn
 
 ```cpp
 so_5::extra::async_op::time_unlimited::make(*this)
-	.completed_on(...)
-	.completed_on(...)
-	... // other completion handlers.
-	.activate(); // no arguments for activate.
+   .completed_on(...)
+   .completed_on(...)
+   ... // other completion handlers.
+   .activate(); // no arguments for activate.
 do_some_other_activation_actions(); // (1)
 ```
 
@@ -546,13 +546,13 @@ And the second one:
 
 ```cpp
 so_5::extra::async_op::time_unlimited::make(*this)
-	.completed_on(...)
-	.completed_on(...)
-	... // other completion handlers.
-	.activate( // lambda-function as an argument
-		[&] {
-			do_some_other_activation_actions(); // (2)
-		});
+   .completed_on(...)
+   .completed_on(...)
+   ... // other completion handlers.
+   .activate( // lambda-function as an argument
+      [&] {
+         do_some_other_activation_actions(); // (2)
+      });
 ```
 
 The difference between these two forms is related to exception safety. Let assume that `do_some_other_activation_actions` throws. If the first form of activation is used then the async operation will still be active after an exception from `do_some_other_activation_actions`. It means that all subscriptions created inside `activate` will be there. If a user doesn't want to have these subscriptions after an exception in point (1) then he/she should cancel the async operation by hand. For example:
@@ -560,16 +560,16 @@ The difference between these two forms is related to exception safety. Let assum
 ```cpp
 // Cancellation point is required.
 auto cp = so_5::extra::async_op::time_unlimited::make(*this)
-	.completed_on(...)
-	.completed_on(...)
-	... // other completion handlers.
-	.activate(); // no arguments for activate.
+   .completed_on(...)
+   .completed_on(...)
+   ... // other completion handlers.
+   .activate(); // no arguments for activate.
 try {
-	do_some_other_activation_actions();
+   do_some_other_activation_actions();
 }
 catch(...) {
-	cp.cancel();
-	throw;
+   cp.cancel();
+   throw;
 }
 ```
 
@@ -599,24 +599,24 @@ For example, in a normal situation this example will lead to abortion of an appl
 
 ```cpp
 class simple_limit_demo final : public so_5::agent_t {
-	struct timeout final : public so_5::signal_t {};
-	void on_timeout(mhood_t<timeout>) {}
+   struct timeout final : public so_5::signal_t {};
+   void on_timeout(mhood_t<timeout>) {}
 public:
-	simple_limit_demo(context_t ctx)
-		: so_5::agent_t{ctx + limit_then_abort<timeout>(1)} {
-		so_subscribe_selt().event(&simple_limit_demo::on_timeout);
-	}
-	virtual void so_evt_start() override {
-		// Send the first instance of timeout signal.
-		// This instance will wait in event queue until return from so_evt_start().
-		so_5::send<timeout>(*this);
-		// Delayed send of second instance of timeout signal.
-		// The actual delivery attempt will be after 150ms.
-		so_5::send_delayed<timeout>(*this, std::chrono::milliseconds(150));
+   simple_limit_demo(context_t ctx)
+      : so_5::agent_t{ctx + limit_then_abort<timeout>(1)} {
+      so_subscribe_selt().event(&simple_limit_demo::on_timeout);
+   }
+   virtual void so_evt_start() override {
+      // Send the first instance of timeout signal.
+      // This instance will wait in event queue until return from so_evt_start().
+      so_5::send<timeout>(*this);
+      // Delayed send of second instance of timeout signal.
+      // The actual delivery attempt will be after 150ms.
+      so_5::send_delayed<timeout>(*this, std::chrono::milliseconds(150));
 
-		// Block the agent for 500ms.
-		std::this_thread::sleep_for(std::chrono::milliseconds(500));
-	}
+      // Block the agent for 500ms.
+      std::this_thread::sleep_for(std::chrono::milliseconds(500));
+   }
 };
 ```
 
@@ -626,31 +626,31 @@ But the message limit will be ignored in the case of time limited operation. For
 
 ```cpp
 class simple_limit_demo final : public so_5::agent_t {
-	struct timeout final : public so_5::signal_t {};
-	void on_timeout(mhood_t<timeout>) {
-		std::cout << "ordinary timeout handler" << std::endl;
+   struct timeout final : public so_5::signal_t {};
+   void on_timeout(mhood_t<timeout>) {
+      std::cout << "ordinary timeout handler" << std::endl;
 }
 public:
-	simple_limit_demo(context_t ctx)
-		: so_5::agent_t{ctx + limit_then_abort<timeout>(1)} {
-		so_subscribe_selt().event(&simple_limit_demo::on_timeout);
-	}
-	virtual void so_evt_start() override {
-		// Send the first instance of timeout signal.
-		// This instance will wait in event queue until return from so_evt_start().
-		so_5::send<timeout>(*this);
+   simple_limit_demo(context_t ctx)
+      : so_5::agent_t{ctx + limit_then_abort<timeout>(1)} {
+      so_subscribe_selt().event(&simple_limit_demo::on_timeout);
+   }
+   virtual void so_evt_start() override {
+      // Send the first instance of timeout signal.
+      // This instance will wait in event queue until return from so_evt_start().
+      so_5::send<timeout>(*this);
 
-		// Create a time limited async operation.
-		so_5::extra::async_op::time_limited::make<timeout>(*this)
-			.timeout_handler([this](mhood_t<timeout>) {
-				std::cout << "async_op timeout handler" << std::endl;
-				so_deregister_agent_coop_normally();
-			})
-			.activate(std::chrono::milliseconds(150));
+      // Create a time limited async operation.
+      so_5::extra::async_op::time_limited::make<timeout>(*this)
+         .timeout_handler([this](mhood_t<timeout>) {
+            std::cout << "async_op timeout handler" << std::endl;
+            so_deregister_agent_coop_normally();
+         })
+         .activate(std::chrono::milliseconds(150));
 
-		// Block the agent for 500ms.
-		std::this_thread::sleep_for(std::chrono::milliseconds(500));
-	}
+      // Block the agent for 500ms.
+      std::this_thread::sleep_for(std::chrono::milliseconds(500));
+   }
 };
 ```
 
@@ -661,22 +661,22 @@ There is no need to store the `definition_point_t` usually. But in some cases, i
 ```cpp
 namespace asyncop = so_5::extra::async_op::time_unlimited;
 class demo : public so_5::agent_t {
-	asyncop::definition_point_t<> op_ = asyncop::make(*this);
-	...
-	void on_preparation_step_1() {
-		...
-		op_.completed_on(some_mbox, some_state, some_handler);
-		...
-	}
-	void on_preparation_step_2() {
-		...
-		op_.completed_on(another_mbox, another_state, another_handler);
-		...
-	}
-	void initiate_async_op() {
-		op_.activate(...);
-		...
-	}
+   asyncop::definition_point_t<> op_ = asyncop::make(*this);
+   ...
+   void on_preparation_step_1() {
+      ...
+      op_.completed_on(some_mbox, some_state, some_handler);
+      ...
+   }
+   void on_preparation_step_2() {
+      ...
+      op_.completed_on(another_mbox, another_state, another_handler);
+      ...
+   }
+   void initiate_async_op() {
+      op_.activate(...);
+      ...
+   }
 };
 ```
 

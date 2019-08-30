@@ -22,12 +22,12 @@ It can looks like:
 ...
 int main()
 {
-	asio::io_context io_svc;
-	so_5::launch( [](so_5::environment_t & env) { ... },
-		[&](so_5::environment_params_t & params) {
-			using namespace so_5::extra::env_infrastructures::asio::simple_not_mtsafe;
-			params.infrastructure_factory( factory(io_svc) );
-		} );
+   asio::io_context io_svc;
+   so_5::launch( [](so_5::environment_t & env) { ... },
+      [&](so_5::environment_params_t & params) {
+         using namespace so_5::extra::env_infrastructures::asio::simple_not_mtsafe;
+         params.infrastructure_factory( factory(io_svc) );
+      } );
 }
 ```
 

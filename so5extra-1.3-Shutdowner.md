@@ -170,7 +170,7 @@ The `make_layer` function which creates a Shutdowner layer instance is a templat
 template< typename Lock_Type = std::mutex >
 std::unique_ptr< ::so_5::extra::shutdowner::layer_t >
 make_layer(
-	std::chrono::steady_clock::duration shutdown_max_time );
+   std::chrono::steady_clock::duration shutdown_max_time );
 ```
 
 It has a single template parameter: `Lock_Type`. This parameter specifies a type of lock object to protect Shutdowner's internals in a multithreaded application. By default, this type is `std::mutex`. But it can be changed to something that more appropriate for the user's environment.

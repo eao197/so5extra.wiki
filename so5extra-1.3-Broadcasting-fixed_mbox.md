@@ -6,28 +6,28 @@ Sometimes it is necessary to broadcast a message between several already existed
 class worker_t final : public so_5::agent_t 
 {
 public :
-	struct start final : public so_5::signal_t {};
-	struct stop final : public so_5::signal_t {};
+   struct start final : public so_5::signal_t {};
+   struct stop final : public so_5::signal_t {};
 
-	worker_t( context_t ctx, std::string name )
-		:	so_5::agent_t{ std::move(ctx) }
-		,	m_name{ std::move(name) }
-	{}
+   worker_t( context_t ctx, std::string name )
+      :  so_5::agent_t{ std::move(ctx) }
+      ,  m_name{ std::move(name) }
+   {}
 
-	void so_define_agent() override
-	{
-		// Make subscriptions for messages from the direct mbox.
-		so_subscribe_self()
-			.event( &worker_t::on_start )
-			.event( &worker_t::on_stop );
-	}
+   void so_define_agent() override
+   {
+      // Make subscriptions for messages from the direct mbox.
+      so_subscribe_self()
+         .event( &worker_t::on_start )
+         .event( &worker_t::on_stop );
+   }
 
 private :
-	const std::string m_name;
+   const std::string m_name;
 
-	void on_start( mhood_t<start> ) {...}
+   void on_start( mhood_t<start> ) {...}
 
-	void on_stop( mhood_t<stop> ) {...}
+   void on_stop( mhood_t<stop> ) {...}
 };
 ```
 We have to send a `worker_t::start` message to all of them. The trivial way is to call `so_5::send` in a loop:

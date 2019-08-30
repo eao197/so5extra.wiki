@@ -6,24 +6,24 @@ Suppose there is an agent which collects some data from an external device (like
 
 ```cpp
 class temperature_sensor : public so_5::agent_t {
-	struct next_tick final : public so_5::signal_t {};
+   struct next_tick final : public so_5::signal_t {};
 public:
-	struct data final : public so_5::message_t {
-		temperature value_;
-		...
-	};
+   struct data final : public so_5::message_t {
+      temperature value_;
+      ...
+   };
 ...
 private:
-	// MPMC mbox for publishing a new data.
-	const so_5::mbox_t data_delivery_mbox_;
+   // MPMC mbox for publishing a new data.
+   const so_5::mbox_t data_delivery_mbox_;
 ...
-	void on_next_tick(mhood_t<next_tick>) {
-		... // Acquire data from sensor;
-		// Publish data for consumers.
-		so_5::send<data>(data_delivery_mbox_, ...);
-		// Schedule next data acquisition time.
-		so_5::send_delayed<next_tick>(*this, acquisition_timeout_);
-	}
+   void on_next_tick(mhood_t<next_tick>) {
+      ... // Acquire data from sensor;
+      // Publish data for consumers.
+      so_5::send<data>(data_delivery_mbox_, ...);
+      // Schedule next data acquisition time.
+      so_5::send_delayed<next_tick>(*this, acquisition_timeout_);
+   }
 };
 ```
 
@@ -45,13 +45,13 @@ There could be a temperature_sensor::publish_current_data signal. A new consumer
 class temperature_data_consumer : public so_5::agent_t {
 public:
 ...
-	void so_evt_start() override {
-		// Make subscription to MPMC mbox.
-		so_subscribe(data_delivery_mbox_, &temperature_data_consumer::on_data);
-		// Request the current data.
-		so_5::send<temperature_sensor::publish_current_data>(data_delivery_mbox_);
-		...
-	}
+   void so_evt_start() override {
+      // Make subscription to MPMC mbox.
+      so_subscribe(data_delivery_mbox_, &temperature_data_consumer::on_data);
+      // Request the current data.
+      so_5::send<temperature_sensor::publish_current_data>(data_delivery_mbox_);
+      ...
+   }
 ...
 };
 ```
@@ -60,29 +60,29 @@ and temperature_sensor will receive and handle this signal by publishing the cur
 
 ```cpp
 class temperature_sensor : public so_5::agent_t {
-	struct next_tick final : public so_5::signal_t {};
+   struct next_tick final : public so_5::signal_t {};
 public:
-	struct data final : public so_5::message_t {
-		temperature value_;
-		...
-	};
-	struct publish_current_data final : public so_5::signal_t {};
+   struct data final : public so_5::message_t {
+      temperature value_;
+      ...
+   };
+   struct publish_current_data final : public so_5::signal_t {};
 ...
 private:
-	// MPMC mbox for publishing a new data.
-	const so_5::mbox_t data_delivery_mbox_;
+   // MPMC mbox for publishing a new data.
+   const so_5::mbox_t data_delivery_mbox_;
 ...
-	void on_next_tick(mhood_t<next_tick>) {
-		... // Acquire data from sensor;
-		// Publish data for consumers.
-		so_5::send<data>(data_delivery_mbox_, ...);
-		// Schedule next data acquisition time.
-		so_5::send_delayed<next_tick>(*this, acquisition_timeout_);
-	}
-	void on_publish_current_data(mhood_t<publish_current_data>) {
-		// Publish data for consumers.
-		so_5::send<data>(data_delivery_mbox_, ...);
-	}
+   void on_next_tick(mhood_t<next_tick>) {
+      ... // Acquire data from sensor;
+      // Publish data for consumers.
+      so_5::send<data>(data_delivery_mbox_, ...);
+      // Schedule next data acquisition time.
+      so_5::send_delayed<next_tick>(*this, acquisition_timeout_);
+   }
+   void on_publish_current_data(mhood_t<publish_current_data>) {
+      // Publish data for consumers.
+      so_5::send<data>(data_delivery_mbox_, ...);
+   }
 };
 ```
 
@@ -96,47 +96,47 @@ A consumer can ask the temperature_sensor to send the current data only to that 
 class temperature_data_consumer : public so_5::agent_t {
 public:
 ...
-	void so_evt_start() override {
-		// Make subscription to MPMC mbox.
-		so_subscribe(data_delivery_mbox_, &temperature_data_consumer::on_data);
-		// Make subscription to receive the current data.
-		so_subscribe_self().event(&temperature_data_consumer::on_data);
-		// Request the current data.
-		so_5::send<temperature_sensor::ask_current_data>(
-			data_delivery_mbox_, so_direct_mbox());
-		...
-	}
+   void so_evt_start() override {
+      // Make subscription to MPMC mbox.
+      so_subscribe(data_delivery_mbox_, &temperature_data_consumer::on_data);
+      // Make subscription to receive the current data.
+      so_subscribe_self().event(&temperature_data_consumer::on_data);
+      // Request the current data.
+      so_5::send<temperature_sensor::ask_current_data>(
+         data_delivery_mbox_, so_direct_mbox());
+      ...
+   }
 ...
 };
 
 class temperature_sensor : public so_5::agent_t {
-	struct next_tick final : public so_5::signal_t {};
+   struct next_tick final : public so_5::signal_t {};
 public:
-	struct data final : public so_5::message_t {
-		temperature value_;
-		...
-	};
-	struct ask_current_data final : public so_5::message_t {
-		const so_5::mbox_t reply_to_;
-		ask_current_data(so_5::mbox_t reply_to) : reply_to_{std::move(reply_to)} {}
+   struct data final : public so_5::message_t {
+      temperature value_;
+      ...
+   };
+   struct ask_current_data final : public so_5::message_t {
+      const so_5::mbox_t reply_to_;
+      ask_current_data(so_5::mbox_t reply_to) : reply_to_{std::move(reply_to)} {}
     };
 };
 ...
 private:
-	// MPMC mbox for publishing a new data.
-	const so_5::mbox_t data_delivery_mbox_;
+   // MPMC mbox for publishing a new data.
+   const so_5::mbox_t data_delivery_mbox_;
 ...
-	void on_next_tick(mhood_t<next_tick>) {
-		... // Acquire data from sensor;
-		// Publish data for consumers.
-		so_5::send<data>(data_delivery_mbox_, ...);
-		// Schedule next data acquisition time.
-		so_5::send_delayed<next_tick>(*this, acquisition_timeout_);
-	}
-	void on_ask_current_data(mhood_t<ask_current_data> cmd) {
-		// Publish data for the specific consumer.
-		so_5::send<data>(cmd->reply_to_, ...);
-	}
+   void on_next_tick(mhood_t<next_tick>) {
+      ... // Acquire data from sensor;
+      // Publish data for consumers.
+      so_5::send<data>(data_delivery_mbox_, ...);
+      // Schedule next data acquisition time.
+      so_5::send_delayed<next_tick>(*this, acquisition_timeout_);
+   }
+   void on_ask_current_data(mhood_t<ask_current_data> cmd) {
+      // Publish data for the specific consumer.
+      so_5::send<data>(cmd->reply_to_, ...);
+   }
 };
 ```
 
@@ -151,37 +151,37 @@ It means that when temperature_sensor sends a new message to a retained_msg mbox
 ```cpp
 // Trivial implementation of temperature sensor agent.
 class temperature_sensor : public so_5::agent_t {
-	struct next_tick final : public so_5::signal_t {};
+   struct next_tick final : public so_5::signal_t {};
 public:
-	struct data final : public so_5::message_t {
-		temperature value_;
-		...
-	};
+   struct data final : public so_5::message_t {
+      temperature value_;
+      ...
+   };
 ...
 private:
-	// MPMC mbox for publishing a new data.
-	// It should be a retained_msg mbox.
-	const so_5::mbox_t data_delivery_mbox_;
+   // MPMC mbox for publishing a new data.
+   // It should be a retained_msg mbox.
+   const so_5::mbox_t data_delivery_mbox_;
 ...
-	void on_next_tick(mhood_t<next_tick>) {
-		... // Acquire data from sensor;
-		// Publish data for consumers.
-		so_5::send<data>(data_delivery_mbox_, ...);
-		// Schedule next data acquisition time.
-		so_5::send_delayed<next_tick>(*this, acquisition_timeout_);
-	}
+   void on_next_tick(mhood_t<next_tick>) {
+      ... // Acquire data from sensor;
+      // Publish data for consumers.
+      so_5::send<data>(data_delivery_mbox_, ...);
+      // Schedule next data acquisition time.
+      so_5::send_delayed<next_tick>(*this, acquisition_timeout_);
+   }
 };
 
 // Trivial implementation of data consumer agent.
 class temperature_data_consumer : public so_5::agent_t {
 public:
 ...
-	void so_evt_start() override {
-		// Make subscription to MPMC mbox.
-		// NOTE: it is important to perform subscription in so_evt_start() method.
-		so_subscribe(data_delivery_mbox_, &temperature_data_consumer::on_data);
-		...
-	}
+   void so_evt_start() override {
+      // Make subscription to MPMC mbox.
+      // NOTE: it is important to perform subscription in so_evt_start() method.
+      so_subscribe(data_delivery_mbox_, &temperature_data_consumer::on_data);
+      ...
+   }
 ...
 };
 ```
@@ -228,8 +228,8 @@ A retained_msg mbox respect delivery filters for subscribers. It means that if a
 
 ```cpp
 struct data final : public so_5::message_t {
-	int data_;
-	data(int v) : data_{v} {}
+   int data_;
+   data(int v) : data_{v} {}
 };
 
 class demo : public so_5::agent_t {
@@ -288,10 +288,10 @@ If a message which is sent via retained_msg mbox holds a smart reference to that
 ```cpp
 struct demo_msg final : public so_5::message_t
 {
-	...
-	const so_5::mbox_t mbox_;
-	...
-	demo_msg(..., so_5::mbox_t mbox, ...) : ..., mbox_{std::move(mbox)}, ... {}
+   ...
+   const so_5::mbox_t mbox_;
+   ...
+   demo_msg(..., so_5::mbox_t mbox, ...) : ..., mbox_{std::move(mbox)}, ... {}
 };
 ...
 auto retained_mbox = so_5::extra::mboxes::retained_msg::make_mbox<>(env);
