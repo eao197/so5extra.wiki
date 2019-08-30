@@ -1,10 +1,8 @@
-[TOC]
-
 # The Problem
 
 SObjectizer Core has `send_delayed` and `send_periodic` functions. The `so_5::send_periodic` function returns an instance of `so_5::timer_id_t`. This instance can be used for cancellation of delayed/periodic message delivery. For example:
 
-```{.cpp}
+```cpp
 auto id = so_5::send_periodic<my_message>(mbox, 10s, 0s, ...);
 ...
 if(some_condition())
@@ -18,7 +16,7 @@ But there is a problem: the cancellation will actually be performed only if the 
 
 Since v.1.2.0 so_5_extra provides own `timer_id_t`, `send_delayed` and `send_periodic` versions those allow guaranteed revocation of a delayed/periodic messages. For example:
 
-```{.cpp}
+```cpp
 auto id = so_5::extra::revocable_timer::send_delayed<my_message>(mbox, 10s, ...);
 ...
 if(some_condition())
@@ -31,7 +29,7 @@ if(some_condition())
 
 All stuff related to revocable timer messages/signals are defined in `so_5_extra/revocable_timer/pub.hpp` header file. So to use this functionality it is necessary to include that file and `so_5/all.hpp` file:
 
-```{.cpp}
+```cpp
 #include <so_5_extra/revocable_timer/pub.hpp>
 
 #include <so_5/all.hpp>
@@ -41,7 +39,7 @@ All stuff related to revocable timer messages/signals are defined in `so_5_extra
 
 To send a delayed message/signal it is necessary to use `so_5::extra::revocable_timer::send_delayed` and to store the `so_5::extra::revocable_timer::timer_id_t` instance returned:
 
-```{.cpp}
+```cpp
 // Note that this is so_5::extra::revocable_timer::timer_id_t, not so_5::timer_id_t
 so_5::extra::revocable_timer::timer_id_t id =
     so_5::extra::revocable_timer::send_delayed<my_message>(mbox, delay,
