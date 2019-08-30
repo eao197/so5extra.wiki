@@ -1,12 +1,10 @@
-[TOC]
-
 # Introduction
 
 A new feature has been introduced in SObjectizer v.5.5.23: enveloped messages. This feature allows implementing revocable messages: messages/signals that can be revoked during delivery.
 
 Ordinary SObjectizer's messages/signals are not revocable. Once an user calls `send()`:
 
-```{.cpp}
+```cpp
 so_5::send<my_message>(target, ...);
 ```
 
@@ -32,7 +30,7 @@ If a revocable message is transformed during delivery (as part of `limit_then_tr
 
 All stuff related to revocable messages are defined in `so_5_extra/revocable_msg/pub.hpp` header file. So to use this functionality it is necessary to include that file and `so_5/all.hpp` file:
 
-```{.cpp}
+```cpp
 #include <so_5_extra/revocable_msg/pub.hpp>
 
 #include <so_5/all.hpp>
@@ -42,7 +40,7 @@ All stuff related to revocable messages are defined in `so_5_extra/revocable_msg
 
 To send a revocable message or signal it is necessary to use a `send` function from `so_5::extra::revocable_msg` and to store the `delivery_id_t` instance returned. For example:
 
-```{.cpp}
+```cpp
 class session_handler final : public so_5::agent_t {
     ...
     // ID of revocable message.
@@ -68,7 +66,7 @@ To revoke message/signal sent these ways can be used:
 
 For example:
 
-```{.cpp}
+```cpp
 class session_handler final : public so_5::agent_t {
     ...
     // ID of revocable message.
@@ -100,7 +98,7 @@ There are several forms of `send()` functions in `so_5::extra::revocable_msg` na
 
 The first form  constructs a new message instance and sends it to mbox, mchain or to a direct mbox of agent/ad-hoc agent:
 
-```{.cpp}
+```cpp
 auto id = so_5::extra::revocable_msg::send<my_message>(destination,
     ... /* Arguments for my_message's constructor */
     );
@@ -108,7 +106,7 @@ auto id = so_5::extra::revocable_msg::send<my_message>(destination,
 
 The second form allows to resend an existing message/signal as a revocable one:
 
-```{.cpp}
+```cpp
 void on_some_event(mhood_t<some_msg> cmd) {
     auto id = so_5::extra::revocable_msg::send(destination, std::move(cmd));
 }
