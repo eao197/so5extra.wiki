@@ -18,7 +18,7 @@ If you use so5extra-1.2 or some previous version of so5extra you have to update 
 
 # New sublibrary so_5::extra::sync
 
-There is a new sublibrary `so_5::extra::sync` that allows performing synchronous interaction between agents of threads (in the case when only mchains are used). The tutorial for that feature can be found [here](so5extra-1.3-Synchronous-Interaction.md).
+There is a new sublibrary `so_5::extra::sync` that allows performing synchronous interaction between agents of threads (in the case when only mchains are used). The tutorial for that feature can be found [here](so5extra-1.3-Synchronous-Interaction).
 
 # Changes in old sublibraries
 
