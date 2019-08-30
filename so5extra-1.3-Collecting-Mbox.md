@@ -1,5 +1,3 @@
-[TOC]
-
 # Purpose
 
 Sometimes an agent X wants to receive exactly N messages of type M. For example, a parent agent starts five children agents. Every child needs to do some time-consuming actions at the start (loading configuration, establishing a connection to a database, initializing external devices and so on). When the starting action is done a child agent sends special ready signal to the parent. The parent needs to collect all five ready signals. Only then the parent can do its own work.
@@ -342,7 +340,7 @@ Let's look at a more complex example of collecting_mbox usage. Suppose that we w
 
 To store a book we should send a message to all shard-agents, then we should wait for acknowledgment from every shard. To retrieve book's info, we should send another message to all shard-agents and should wait for reply messages with parts of the book's info.
 
-This is how that task can look like [in the code](https://bitbucket.org/sobjectizerteam/so5extra/src/e6f5824d4f30120004b654bdd393c74ed2212299/dev/sample/so_5_extra/mboxes/collecting_mbox/advanced/main.cpp?at=default).
+This is how that task can look like [in the code](https://github.com/Stiffstream/so5extra/blob/v.1.3.0.1/dev/sample/so_5_extra/mboxes/collecting_mbox/advanced/main.cpp).
 
 We start with basic things and tools:
 
