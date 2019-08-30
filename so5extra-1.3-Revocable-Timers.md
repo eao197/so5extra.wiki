@@ -49,7 +49,7 @@ so_5::extra::revocable_timer::timer_id_t id =
 
 To send a periodic message/signal it is necessary to use `so_5::extra::revocable_timer::send_periodic` and to store the `so_5::extra::revocable_timer::timer_id_t` instance returned:
 
-```{.cpp}
+```cpp
 // Note that this is so_5::extra::revocable_timer::timer_id_t, not so_5::timer_id_t
 so_5::extra::revocable_timer::timer_id_t id =
     so_5::extra::revocable_timer::send_periodic<my_message>(mbox, delay, period,
@@ -67,7 +67,7 @@ To revoke message/signal sent it is possible to use those ways:
 
 For example:
 
-```{.cpp}
+```cpp
 class worker final : public so_5::agent_t {
     ...
     so_5::extra::revocable_timer::timer_id_t check_timer_;
@@ -89,7 +89,7 @@ class worker final : public so_5::agent_t {
 
 There are several forms of `send_delayed`  functions:
 
-```{.cpp}
+```cpp
 // Construct and send a delayed message to an arbitrary mbox.
 auto id1 = so_5::extra::revocable_timer::send_delayed<my_message>(mbox, 10s, ...);
 
@@ -117,7 +117,7 @@ void some_agent::on_some_message(mhood_t<some_message> cmd) {
 
 The same is for `send_periodic`:
 
-```{.cpp}
+```cpp
 // Construct and send a periodic message to an arbitrary mbox.
 auto id1 = so_5::extra::revocable_timer::send_periodic<my_message>(mbox, 10s, 5s, ...);
 
