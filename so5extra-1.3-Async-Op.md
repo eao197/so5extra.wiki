@@ -1,6 +1,5 @@
-[TOC]
-
 # Purpose
+
 ## The Problem
 Sometimes it is necessary to perform one-time interaction between agents in SObjectizer's based application. For example, agent A sends a one-time request to agent B and then want to receive a reply from B. In a simple case agent A expect to receive just one reply message. This can be done like that:
 

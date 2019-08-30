@@ -1,5 +1,3 @@
-[TOC]
-
 This page describes changes and new features of v.1.3.0.
 
 # Switch to C++17
