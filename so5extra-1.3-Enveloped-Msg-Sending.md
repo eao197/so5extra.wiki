@@ -1,6 +1,6 @@
 # Purpose
 
-Sending an enveloped message/signal is not an easy task without special tools. SObjectizer Core doesn't provide ready-to-use tools for simplification of sending of enveloped messages. Reimplementation of `send()` functions (like it is done for [Revocable Messages](revocable_msg.md) and [Revocable Timers](revocable_timers.md)) is a boring and complex task. Because of that, there is a need for some tool(s) that allows to:
+Sending an enveloped message/signal is not an easy task without special tools. SObjectizer Core doesn't provide ready-to-use tools for simplification of sending of enveloped messages. Reimplementation of `send()` functions (like it is done for [Revocable Messages](so5extra-1.3-Revocable-Messages) and [Revocable Timers](so5extra-1.3-Revocable-Timers.md)) is a boring and complex task. Because of that, there is a need for some tool(s) that allows to:
 
 * creation of message to be sent as payload inside an envelope;
 * creation of an envelope with this message inside;

@@ -24,7 +24,7 @@ class request_handler final : public so_5::agent_t {
 
 In this example, a message `check_user` should be processed in 10s. Otherwise, the processing of that message has no sense. But because the message was sent it will be processed sometime in the future, even if there is no sender anymore.
 
-We can use revocable message in that case (see [Revocable Messages](revocable_msg.md) for more details):
+We can use revocable message in that case (see [Revocable Messages](so5extra-1.3-Revocable-Messages) for more details):
 
 ```cpp
 class request_handler final : public so_5::agent_t {
@@ -89,7 +89,7 @@ The stuff described below is defined in `so_5_extra/enveloped_msg/time_limited_d
 
 # Sending A Message/Signal
 
-The simplest way of sending a message with time-limited delivery is to use `make()`-`envelope()`-`send_to()` chain (see  [Sending of Envelopes](enveloped_msg_sending.md) for more details):
+The simplest way of sending a message with time-limited delivery is to use `make()`-`envelope()`-`send_to()` chain (see  [Sending of Envelopes](so5extra-1.3-Enveloped-Msg-Sending) for more details):
 
 ```cpp
 so_5::extra::enveloped_msg::make<my_message>(...)
