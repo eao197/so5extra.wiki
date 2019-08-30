@@ -1,5 +1,3 @@
-[TOC]
-
 # The Problem
 
 Sometimes it is not possible to shut down a big and complex application right now. A simple call to `so_5::environment_t::stop()` doesn't leave enough time to perform long shutdown activities. For example, some agent may require to dump cached data to disk. Or to commit or rollback a transaction in a database. Or to remove some files from the filesystem. Or to turn some equipment off...
@@ -10,7 +8,7 @@ Because of that, there is a need in some mechanism which allows the graceful shu
 
 # Solutions
 
-There are several solutions to that problem. One is based on SObjectizer' stop_guards and another is provided by so_5_extra.
+There are several solutions to that problem. One is based on SObjectizer' stop_guards and another is provided by so5extra.
 
 ## SObjectizer's Stop Guards
 
@@ -19,24 +17,24 @@ Since v.5.5.19.2 SObjectizer provides stop_guards: [so-5.5.19 Stop guards](https
 * it requires some work from a developer. It is necessary to define a class for stop guard (this class should implement `so_5::stop_guard_t` interface). It is necessary to create an instance of that class. It is necessary to install that instance into SObjectizer Environment. A shutdown signal must be transferred from that stop_guard to an applied agent. That stop_guard must be removed from SObjectizer Environment manually and so on;
 * there is no time limit for the shutdown operation. If some agent forgets to remove its stop_guard from SObjectizer Environment then shutdown won't be completed.
 
-## so_5_extra's Shutdowner
+## so5extra's Shutdowner
 
-so_5_extra provides its own solution for the shutdown problem. This solution is based on SObjectizer's stop_guards, but:
+so5extra provides its own solution for the shutdown problem. This solution is based on SObjectizer's stop_guards, but:
 
 * it doesn't require the creation of stop_guard. It is only necessary to create a subscription for a message from a special mbox. While such subscriptions exist the shutdown can't be finished;
 * there is a maximum allowed time for the shutdown operation. If the shutdown is not finished in the specified time interval then the whole application will be terminated by calling `std::abort()`.
 
 It means that an agent in an application which requires some long-lasting actions during the shutdown operation must perform the following steps:
 
-* create a subscription to a special message for so_5_extra's mbox;
+* create a subscription to a special message for so5extra's mbox;
 * handle that message and do shutdown-related actions;
 * deregister its own coop (this will remove the subscription automatically) or manually destroy the subscription.
 
-# so_5_extra Shutdowner
+# so5extra Shutdowner
 
 ## Working Principle
 
-so_5_extra's Shutdowner is implemented as SObjectizer's layer. It means that Shutdowner implements a special protocol which is used by SObjectizer for starting and stopping layers.
+so5extra's Shutdowner is implemented as SObjectizer's layer. It means that Shutdowner implements a special protocol which is used by SObjectizer for starting and stopping layers.
 
 At the start, Shutdowner creates a special *notification mbox* and installs a special stop_guard.
 
@@ -113,7 +111,7 @@ Note: subscription will fail if the shutdown operation is in progress (it means 
 
 ### Removing the Subscription
 
-so_5_extra's Shutdowner allows the shutdown operation to be finished only when there are no more subscribers to notification mbox. It means that all subscription must be destroyed to allow SObjectizer to finish its work.
+so5extra's Shutdowner allows the shutdown operation to be finished only when there are no more subscribers to notification mbox. It means that all subscription must be destroyed to allow SObjectizer to finish its work.
 
 Usually the subscription to Shutdowner's notification mbox is destroyed automatically when a coop is deregistered. For example in this case there is no need to destroy such subscription manually:
 
