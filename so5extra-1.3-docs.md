@@ -15,7 +15,7 @@ The actual information about obtaining and using of so5extra can be found in [RE
 
 so5extra contains several independed sublibraries:
 
-* `so_5::extra::async_op`. Several implementation of async operations. Contains subcomponents `so_5::extra::async_op::time_unlimited` (async operations without a limit for execution time) and `so_5::extra::async_op::time_limited` (async operations with a time limit). For more information see: [Asynchronous Operations](so5extra-1.3-Async-Op.md).
+* `so_5::extra::async_op`. Several implementation of async operations. Contains subcomponents `so_5::extra::async_op::time_unlimited` (async operations without a limit for execution time) and `so_5::extra::async_op::time_limited` (async operations with a time limit). For more information see: [Asynchronous Operations](so5extra-1.3-Async-Op).
 * `so_5::extra::disp::asio_thread_pool`. A dispatcher which runs Asio's io_service::run() on a thread pool and schedules execution of event-handler via asio::post() facility. More information can be found here: [Asio's Thread Pool Dispatcher](so5extra-1.3-docs/tutorials/asio_thread_pool.md).
 * `so_5::extra::env_infrastructures::asio::simple_mtsafe`. An implementation of thread-safe single threaded environment infrastructure on top of Asio. For more information see: [Asio-based Simple Multithread-safe Environment Infrastructure](so5extra-1.3-docs/tutorials/env_infrastructure_asio_mtsafe.md).
 * `so_5::extra::env_infrastructures::asio::simple_not_mtsafe`. An implementation of not-thread-safe single threaded environment infrastructure on top of Asio. For more information see: [Asio-based Simple Not-multithread-safe Environment Infrastructure](so5extra-1.3-docs/tutorials/env_infrastructure_asio_not_mtsafe.md).
