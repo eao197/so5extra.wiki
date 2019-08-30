@@ -2,7 +2,7 @@
 
 A new `so_5::extra::mboxes::proxy` namespace containt tools for simplification of implementation of custom mboxes. Sometimes a new custom mbox requires an actual mbox for performing message-delivery functionality. For example:
 
-```{.cpp}
+```cpp
 class my_custom_mbox final : public so_5::abstract_message_box_t {
     // Actual mbox to be used for message delivery and message filtering.
     const so_5::mbox_t underlying_mbox_;
@@ -31,7 +31,7 @@ In such cases a user has to reimplement all pure virtual methods from `so_5::abs
 
 The stuff related to `so_5::extra::mboxes::proxy` namespace is defined in `so_5_extra/mboxes/proxy.hpp`. So it is necessary to do the following includes in your code:
 
-```{.cpp}
+```cpp
 #include <so_5_extra/mboxes/proxy.hpp>
 
 #include <so_5/all.hpp>
@@ -43,7 +43,7 @@ Class `so_5::extra::mboxes::proxy::simple_t` implements a very simple proxy that
 
 For example, there is a custom MPMC-mbox that allows subscription for a restricted set of messages only:
 
-```{.cpp}
+```cpp
 class my_restricted_mbox final : public so_5::extra::mboxes::proxy::simple_t {
     using base_type = so_5::extra::mboxes::proxy::simple_t;
     
@@ -65,3 +65,4 @@ public:
     }
 };
 ```
+
