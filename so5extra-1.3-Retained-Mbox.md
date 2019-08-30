@@ -1,5 +1,3 @@
-[TOC]
-
 # Purpose
 
 ## A Problem
