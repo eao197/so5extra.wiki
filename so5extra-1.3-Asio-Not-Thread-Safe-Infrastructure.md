@@ -1,5 +1,3 @@
-[TOC]
-
 # Purpose
 
 The main purpose of non-thread-safe single-thread environment infrastructure on top of Asio is to provide an ability to use Asio and SObjectizer at the same time on the single working thread. It seems to be useful in the following scenarios:
