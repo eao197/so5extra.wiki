@@ -1,5 +1,3 @@
-[TOC]
-
 # Purpose
 
 The purpose of `asio_thread_pool` dispatcher is to provide a possibility to handle IO-events from Asio and SO-events from SObjectizer on the context of the Asio's `io_context`. It means that SObjectizer-agents can perform IO-operations during ordinary processing of SObjectizer-messages. For example:
