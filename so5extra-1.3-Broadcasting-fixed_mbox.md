@@ -1,5 +1,3 @@
-[TOC]
-
 # The Problem
 
 Sometimes it is necessary to broadcast a message between several already existed mboxes. For example, there can be several agents each of them is subscribed to some message from the direct mbox:
