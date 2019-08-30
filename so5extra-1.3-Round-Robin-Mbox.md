@@ -1,5 +1,3 @@
-[TOC]
-
 # The Problem
 
 Sometimes it is necessary to distribute processing of a message stream between several agents. Several approaches can be used for solving this task. For example the usage of a pair of Collector and Performer agents.
